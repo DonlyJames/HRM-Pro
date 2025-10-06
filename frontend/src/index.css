@@ -1,0 +1,371 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* The rest of your CSS */
+/* ... .sidebar .issues ... */
+
+/* Main Section */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* margin-left: 250px;  */
+  transition: margin-left 0.3s ease;
+
+}
+
+.main.expanded {
+  margin-left: 250px;
+}
+
+.main.collapsed {
+  margin-left: 60px;
+}
+
+table td button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+table td button:hover {
+  transform: scale(1.2);
+}
+
+
+/* Topbar */
+/* Add these styles to your main/global CSS file */
+
+/* Topbar (The main container for the header content) */
+.topbar {
+  display: flex; /* Activate Flexbox */
+  /* Push the content (H2) to the far left and the right group (.topbar-right) to the far right */
+  justify-content: space-between;
+  align-items: center; /* Vertically align items */
+  padding: 15px 25px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  height: 60px; /* Optional: Define a fixed height for the header */
+}
+
+/* Ensure the H2 (title) doesn't interfere */
+.topbar h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0; /* Remove default margin */
+}
+
+/* Topbar right section */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Space between the bell and the user dropdown */
+}
+
+/* Notification Bell */
+.notification-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+.notification-icon .topbar-icon {
+  font-size: 1.2rem;
+  color: #555;
+  transition: color 0.2s;
+}
+
+.notification-icon:hover .topbar-icon {
+  color: #007bff;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ff4d4f;
+  color: white;
+  font-size: 10px;
+  border-radius: 50%;
+  padding: 2px 5px;
+  line-height: 1;
+}
+
+/* User Dropdown Container */
+.user-dropdown-container {
+  position: relative;
+  cursor: pointer;
+  /* Optional: background color when dropdown is open */
+}
+
+.user-dropdown-container .user {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.user-dropdown-container:hover .user {
+  background: #f0f0f0;
+}
+
+.user-dropdown-container .avatar {
+  /* Style for 'SA' initials */
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #007bff;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.user-dropdown-container span {
+  margin-right: 5px;
+  font-weight: 500;
+}
+
+.user-dropdown-container .caret {
+  transition: transform 0.3s ease;
+}
+
+/* Rotate caret when dropdown is open */
+.user-dropdown-container.active .caret {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: 100%; /* Position below the user block */
+  right: 0;
+  min-width: 180px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  padding: 5px 0;
+  margin-top: 10px;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.2s;
+}
+
+.dropdown-item svg {
+  margin-right: 10px;
+}
+
+.dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+.dropdown-item.logout {
+  color: #ff4d4f; /* Red for logout */
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #eee;
+  margin: 5px 0;
+}
+
+/* Content */
+.content {
+  padding: 20px 25px;
+}
+
+.content h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  min-width: 200px;
+  /* Add this for absolute positioning of the icon */
+  position: relative;
+  /* Add padding-right to account for the icon's space */
+  padding-right: 50px;
+}
+
+/* Color Modifier Classes
+.card-blue {
+  background-color: #eff6ff;
+  color: white;
+}
+
+.card-yellow {
+  background-color: #9c89ad;
+  color: white;
+}
+
+.card-green {
+  background-color: #3cb371;
+  color: white;
+}
+
+.card-purple {
+  background-color: #3cb371;
+  color: white;
+} */
+
+.card-icon {
+  /* Position it absolutely within the .card */
+  position: absolute;
+  /* Pin it to the right */
+  right: 20px;
+  /* Move it down 50% from the top */
+  top: 50%;
+  /* Move it back up by half its own height to truly center it */
+  transform: translateY(-50%);
+
+  font-size: 28px; /* Slightly larger size looks better when centered */
+  color: #007bff; /* Example: make it subtle in the background */
+}
+
+/* Optional: Adjust the h4 margin if the icon is too close */
+.card h4 {
+  margin-top: 0;
+}
+
+.card .number {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.trend {
+  font-size: 14px;
+}
+
+.trend.positive {
+  color: green;
+}
+
+.trend.negative {
+  color: red;
+}
+
+/* Charts */
+.charts {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.chart-box {
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  min-width: 300px;
+}
+
+.chart-placeholder {
+  background: #f0f0f0;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #666;
+}
+
+/* ===============================
+   Table Styles
+================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+table th,
+table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+table th {
+  background-color: #34495e;
+  color: white;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+  .cards,
+  .charts {
+    flex-direction: column;
+  }
+}
+
+.header-line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.header-line button{
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 6px;
+  border: none;
+  padding: 8px 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+

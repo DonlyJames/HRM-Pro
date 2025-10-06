@@ -1,0 +1,135 @@
+/* Login.module.css */
+
+/* ===============================
+    Login Page Container & Card
+================================== */
+
+/* Overall full-screen container for centering the form */
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* You may want to define a specific background color here, 
+     or rely on the global body style if appropriate */
+  background: #f0f2f5;
+}
+
+/* The card/box that holds the form */
+.loginCard {
+  width: 100%;
+  max-width: 400px;
+  /* Changed 'margin: 50px auto;' to use padding/flex centering from loginContainer */
+  background: #fff;
+  padding: 40px; /* Increased padding for better look */
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Slightly stronger shadow */
+}
+
+.loginCard h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* ===============================
+    Form Elements
+================================== */
+.inputGroup {
+  margin-bottom: 20px; /* Increased margin for spacing */
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 6px; /* Adjusted margin */
+  font-weight: 600; /* Slightly bolder */
+  color: #555;
+}
+
+.inputGroup input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc; /* Slightly darker border */
+  border-radius: 5px;
+  font-size: 16px;
+  box-sizing: border-box; /* Important for full width */
+}
+
+/* ===============================
+    Buttons and Footer
+================================== */
+.btnPrimary {
+  display: block;
+  width: 100%;
+  padding: 12px; /* Adjusted padding */
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 17px; /* Adjusted font size */
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+.btnPrimary:hover {
+  background: #0056b3;
+}
+
+.formFooter {
+  text-align: center;
+  margin-top: 20px; /* Adjusted margin */
+  font-size: 14px;
+}
+
+.formFooter a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===============================
+    Status Messages
+================================== */
+.successMessage {
+  padding: 10px;
+  margin-bottom: 15px;
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.errorMessage {
+  padding: 10px;
+  margin-bottom: 15px;
+  color: #721c24;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* ===============================
+    Loading State (Spinner)
+================================== */
+.loginSpinner {
+  margin: 15px auto;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
