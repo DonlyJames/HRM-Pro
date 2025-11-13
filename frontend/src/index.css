@@ -19,22 +19,43 @@ body {
 /* The rest of your CSS */
 /* ... .sidebar .issues ... */
 
-/* Main Section */
 .main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  /* margin-left: 250px;  */
-  transition: margin-left 0.3s ease;
-
+  transition: all 0.3s ease;
 }
 
+/* Default full width */
+.main {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Expanded Sidebar (Desktop) */
 .main.expanded {
   margin-left: 250px;
+  width: calc(100% - 250px);
 }
 
+/* Collapsed Sidebar (Desktop) */
 .main.collapsed {
   margin-left: 60px;
+  width: calc(100% - 60px);
+}
+
+/* Mobile Sidebar Overlay */
+.main.mobile-open {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Force reset on small screens */
+@media (max-width: 768px) {
+  .main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
 }
 
 table td button {
@@ -107,6 +128,26 @@ table td button:hover {
   line-height: 1;
 }
 
+.notification-dropdown {
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.notification-dropdown.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.notification-dropdown.hide {
+  opacity: 0;
+  transform: translateY(-5px);
+  pointer-events: none;
+}
+
+
 /* User Dropdown Container */
 .user-dropdown-container {
   position: relative;
@@ -168,6 +209,22 @@ table td button:hover {
   z-index: 1000;
   padding: 5px 0;
   margin-top: 10px;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-menu.hide {
+  opacity: 0;
+  transform: translateY(-5px);
+  pointer-events: none;
 }
 
 .dropdown-item {
@@ -343,11 +400,89 @@ table tr:hover {
   background-color: #f1f1f1;
 }
 
+/* ===============================
+    Search and Filter Bar Styles
+================================== */
+
+/* Container for the search input and department select */
+.filter-bar {
+    display: flex;
+    gap: 15px; /* Space between the search box and the filter select */
+    margin-top: 15px;
+    margin-bottom: 25px; /* Space below the bar before the table */
+    align-items: center;
+}
+
+/* Make search input take most of the space */
+.filter-bar > div:first-child {
+    flex-grow: 1;
+    position: relative; /* To position the search icon */
+}
+
+/* Style for the actual text input */
+.filter-bar input[type="text"] {
+    /* Base styles from the Tailwind-like structure, optimized for pure CSS */
+    width: 100%;
+    padding: 10px 15px 10px 40px; /* Increased left padding for the icon */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-bar input[type="text"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* Search Icon Position (FaSearch) */
+.filter-bar .relative > svg {
+    position: absolute;
+    left: 12px; /* Position the icon inside the padding */
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 16px;
+    pointer-events: none; /* Ensure icon doesn't block clicks/focus */
+}
+
+/* Style for the department select dropdown */
+.filter-bar select {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    min-width: 150px;
+    transition: border-color 0.2s;
+    /* Optional: Hide default arrow on some browsers */
+    /* appearance: none; */
+}
+
+.filter-bar select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 600px) {
+    .filter-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .filter-bar > div:first-child,
+    .filter-bar select {
+        width: 100%; /* Make both search and select full width */
+        min-width: initial;
+    }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
-  .sidebar {
-    display: none;
-  }
   .cards,
   .charts {
     flex-direction: column;
@@ -369,3 +504,43 @@ table tr:hover {
   cursor: pointer;
 }
 
+/* === Mobile Sidebar Behavior === */
+@media (max-width: 768px) {
+  .main {
+    margin-left: 60px !important; /* Sidebar overlays instead of pushing content */
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+  }
+
+  .overlay.show {
+    display: block;
+  }
+}
+
+
+/* Logout Dropdown Button Enhancement */
+.dropdown-item.logout {
+  width: 100%;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: #ff4d4f;
+  background-color: transparent;
+  font-weight: 500;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item.logout:hover {
+  background: #f5f5f5;
+  color: #ff0000;
+}

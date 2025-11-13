@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import CountUp from "react-countup";
 import axiosInstance from "./axiosInstance";
+import "./Dashboard.css";
+
 
 function DashboardContent() {
   const [userName, setUserName] = useState("");

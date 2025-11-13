@@ -1,81 +1,149 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   FaBars,
   FaTimes,
   FaSignOutAlt,
-  FaTasks,
-  FaClipboardList,
-} from "react-icons/fa"; // Added FaTasks, FaClipboardList
-// Import the CSS Module
+  FaTachometerAlt,
+  FaUserCircle,
+  FaCalendarPlus,
+} from "react-icons/fa";
 import styles from "./Sidebar.module.css";
+import ConfirmLogoutModal from "../ConfirmLogoutModal";
 
-const EmployeeSidebar = () => {
+// Now accepting props for state management, like AdminSidebar
+const EmployeeSidebar = ({ isSidebarOpen, isCollapsed, toggleSidebar, toggleCollapse }) => {
   const location = useLocation();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth > 768);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
+  // ✅ Detect screen size dynamically
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 768) setIsSidebarOpen(true);
-    };
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const isActive = (path) => location.pathname === path;
 
-  // Construct the sidebar class using the module styles
-  const sidebarClass = `${isSidebarOpen ? styles.sidebar : `${styles.sidebar} ${styles.collapsed}`} ${styles.employeeSidebar}`;
+  // ✅ Closes sidebar after clicking a link on mobile
+  const handleMenuClick = () => {
+    // Only call toggleSidebar if it's mobile and the sidebar is open
+    if (isMobile && isSidebarOpen) toggleSidebar();
+  };
+
+  const handleLogout = () => {
+    setShowLogoutModal(true);
+  };
+
+  const cancelLogout = () => {
+    setShowLogoutModal(false);
+  };
+
+  const confirmLogout = () => {
+    setShowLogoutModal(false);
+    window.location.href = "/auth/logout"
+  };
+
+  // Construct sidebar classes based on mobile/desktop and open/collapsed state
+  const sidebarClasses = `
+    ${styles.sidebar}
+    ${styles.employeeSidebar}
+    ${isMobile
+      ? isSidebarOpen
+        ? styles.open
+        : styles.collapsed
+      : isCollapsed
+      ? styles.collapsed
+      : styles.open}
+  `.trim();
 
   return (
-    <aside className={sidebarClass}>
-      <div className={styles.sidebarHeader}>
-        <span
-          className={styles.toggleIconStart} // Use module class
-          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-        >
-          {isSidebarOpen ? <FaTimes /> : <FaBars />}
-        </span>
-        {isSidebarOpen && (
-          <h2 className={styles.logo}>
-            HRM<span className={styles.logoSpan}>Pro</span>
-          </h2>
-        )}
-      </div>
+    <>
+      <aside className={sidebarClasses}>
+        <div className={styles.sidebarHeader}>
+          <span
+            onClick={() => {
+              if (isMobile) {
+                toggleSidebar(); // Toggle sidebar open/closed on mobile
+              } else {
+                toggleCollapse(); // Toggle sidebar collapse/expand on desktop
+              }
+            }}
+            className="toggle-icon" // Assuming you have a global style or the default class 'toggle-icon'
+          >
+            {/* Toggle icon logic matches AdminSidebar */}
+            {isMobile
+              ? isSidebarOpen
+                ? <FaTimes />
+                : <FaBars />
+              : isCollapsed
+              ? <FaBars />
+              : <FaTimes />}
+          </span>
 
-      <ul className={styles.menu}>
-        <li className={isActive("/employee/dashboard") ? styles.active : ""}>
-          <Link to="/employee/dashboard">
-            <FaTasks /> <span>My Dashboard</span>
-          </Link>
-        </li>
-        <li className={isActive("/employee-attendance") ? styles.active : ""}>
-          <Link to="/employee-attendance">
-            <FaClipboardList /> <span>Attendance</span>
-          </Link>
-        </li>
-        <li className={isActive("/profile") ? styles.active : ""}>
-          <Link to="/profile">
-            <FaClipboardList /> <span>My Profile</span>
-          </Link>
-        </li>
-        <li className={isActive("/demo/profile") ? styles.active : ""}>
-          <Link to="/demo/profile">
-            <FaClipboardList /> <span>Demo Profile</span>
-          </Link>
-        </li>
-        <li className={isActive("/leave/request") ? styles.active : ""}>
-          <Link to="/leave/request">
-            <FaTasks /> <span>Leave Request</span>
-          </Link>
-        </li>
-        <li className={isActive("/logout") ? styles.active : ""}>
-          <Link to="/auth/logout">
-            <FaSignOutAlt /> <span>Logout</span>
-          </Link>
-        </li>
-      </ul>
-    </aside>
+          {/* ✅ Show logo only when expanded/open */}
+          {(!isMobile && !isCollapsed) || (isMobile && isSidebarOpen) ? (
+             <h2 className={styles.logo}>
+               HRM<span className={styles.logoSpan}>Pro</span>
+             </h2>
+          ) : null}
+        </div>
+
+        <ul className={styles.menu}>
+          {/* Menu Items: Updated Icons and functionality */}
+          <li
+            onClick={handleMenuClick}
+            className={isActive("/employee/dashboard") ? styles.active : ""}
+          >
+            <Link to="/employee/dashboard">
+              <FaTachometerAlt /> <span>My Dashboard</span>
+            </Link>
+          </li>
+
+          <li
+            onClick={handleMenuClick}
+            className={isActive("/employee/profile") ? styles.active : ""}
+          >
+            <Link to="/employee/profile">
+              <FaUserCircle /> <span>My Profile</span>
+            </Link>
+          </li>
+          <li
+            onClick={handleMenuClick}
+            className={isActive("/demo/profile") ? styles.active : ""}
+          >
+            <Link to="/demo/profile">
+              <FaUserCircle /> <span>Demo Profile</span>
+            </Link>
+          </li>
+          <li
+            onClick={handleMenuClick}
+            className={isActive("/leave/my-requests") ? styles.active : ""}
+          >
+            <Link to="/leave/my-requests">
+              <FaCalendarPlus /> <span>Leave Request</span>
+            </Link>
+          </li>
+          <li onClick={handleLogout}>
+            <Link to="#">
+              <FaSignOutAlt /> <span>Logout</span>
+            </Link>
+          </li>
+        </ul>
+      </aside>
+
+      {/* ✅ Overlay for mobile when sidebar is open */}
+      {isMobile && isSidebarOpen && (
+        <div className={styles.overlay} onClick={toggleSidebar}></div>
+      )}
+
+      <ConfirmLogoutModal
+        show={showLogoutModal}
+        onConfirm={confirmLogout}
+        onCancel={cancelLogout}
+      />
+    </>
   );
 };
 

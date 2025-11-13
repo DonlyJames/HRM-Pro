@@ -1,6 +1,6 @@
 // models/LeaveRequest.js
 
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const LeaveRequestSchema = new mongoose.Schema({
     // Reference to the User who submitted the request
@@ -12,6 +12,11 @@ const LeaveRequestSchema = new mongoose.Schema({
     username: { // Storing username for easy lookups
         type: String,
         required: true,
+    },
+    leaveType: {
+      type: String,
+      enum: ["annual", "sick", "casual", "maternity", "paternity", "other"],
+      default: "annual",
     },
     startDate: {
         type: Date,
@@ -42,4 +47,4 @@ const LeaveRequestSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-module.exports = mongoose.model('LeaveRequest', LeaveRequestSchema);
+export default mongoose.model('LeaveRequest', LeaveRequestSchema);

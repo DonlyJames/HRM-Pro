@@ -30,17 +30,21 @@ function Login() {
     setIsLoading(true);
 
     try {
-      const res = await axiosInstance.post("/login", formData);
+      const res = await axiosInstance.post("/auth/login", formData);
 
       // 1. Success Handling
+      // const { token, role, user } = res.data; // ✨ Destructure user from res.data
       const token = res.data.token;
       const role = res.data.role;
+      const loggedInUser = res.data.user; // This comes from your backend response
 
-      if (token && role) {
+
+      if (token && role && loggedInUser) {
         // 👇 ADD THIS LINE TO SAVE THE USER ROLE 🛠️
         localStorage.setItem("role", role);
 
         localStorage.setItem("token", token); // Save token
+        localStorage.setItem("user", JSON.stringify(loggedInUser));
         setMessage("Login successful! Redirecting...");
 
         // Navigate is generally preferred over location.replace() for standard SPA navigation.

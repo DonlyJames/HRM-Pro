@@ -12,24 +12,61 @@ const ProfilePageBackend = () => {
 
   // Fetch profile
   useEffect(() => {
-    const fetchProfile = async () => {
+    const fetchProfileAndManager = async () => {
       try {
-        const res = await axiosInstance.get("/profile");
-        setProfile(res.data);
-        setDraft(res.data);
+        const profileRes = await axiosInstance.get("/employee/profile");
+        setProfile(profileRes.data);
+        setDraft(profileRes.data);
+
+      // Fetch manager only if employee has department
+      if (profileRes.data.department) {
+        try {
+          const managerRes = await axiosInstance.get("/users/my-manager");
+          if (managerRes.data && managerRes.data.username) {
+            setProfile((prev) => ({ ...prev, manager: managerRes.data.username }));
+          } else {
+            setProfile((prev) => ({ ...prev, manager: "No manager assigned" }));
+          }
+        } catch {
+          setProfile((prev) => ({ ...prev, manager: "No manager assigned" }));
+        }
+      } else {
+        setProfile((prev) => ({ ...prev, manager: "No department assigned" }));
+      }
+
       } catch (err) {
-        console.error("Error fetching profile", err);
+        console.error("Error fetching profile/manager", err);
       } finally {
         setLoading(false);
       }
     };
-    fetchProfile();
+    fetchProfileAndManager();
   }, []);
+
+  // ✅ Calculate dynamic stats
+  const joinDate = profile?.joinDate ? new Date(profile.joinDate) : null;
+
+  // Years at company (e.g. 2.4 yrs)
+  const yearsAtCompany = joinDate
+    ? ((Date.now() - joinDate) / (1000 * 60 * 60 * 24 * 365)).toFixed(1)
+    : null;
+
+  // Days since joined (e.g. 630 days)
+  const daysAtCompany = joinDate
+    ? Math.floor((Date.now() - joinDate) / (1000 * 60 * 60 * 24))
+    : null;
+
+  // Total skills listed
+  const skillCount = profile?.skills ? profile.skills.length : 0;
+
+  // Example performance or other custom stat (optional placeholder)
+  const performanceScore = profile?.performanceScore || "N/A";
+
 
   // Save changes
   const handleSave = async () => {
     try {
-      const res = await axiosInstance.put("/profile", draft);
+      const res = await axiosInstance.put("/employee/profile", draft);
       setProfile(res.data);
       setIsEditing(false);
     } catch (err) {
@@ -58,7 +95,6 @@ const ProfilePageBackend = () => {
         <div className="top-header">
           <div className="header-left">
             <h1>My Profile</h1>
-            <p className="welcome-text">Welcome back, {profile.username}</p>
           </div>
           <div className="header-right">
             {!isEditing ? (
@@ -267,7 +303,7 @@ const ProfilePageBackend = () => {
 
               <div className="profile-details">
                 <div className="detail-item">ID: {profile.employeeId}</div>
-                <div className="detail-item">Joined: {profile.joinDate}</div>
+                <div className="detail-item">Joined: {profile.joinDate ? new Date(profile.joinDate).toLocaleDateString("en-GB", {day: "2-digit", month: "short", year: "numeric", }) : "N/A"}</div>
                 <div className="detail-item">Manager: {profile.manager}</div>
               </div>
             </div>
@@ -295,6 +331,31 @@ const ProfilePageBackend = () => {
             {/* Stats */}
             <div className="stats-card">
               <h3>Quick Stats</h3>
+
+              <div className="stat-item">
+                <span className="stat-label">Years at Company</span>
+                <span className="stat-value">
+                  {yearsAtCompany ? `${yearsAtCompany} yrs` : "N/A"}
+                </span>
+              </div>
+
+              <div className="stat-item">
+                <span className="stat-label">Days at Company</span>
+                <span className="stat-value">
+                  {daysAtCompany ? `${daysAtCompany} days` : "N/A"}
+                </span>
+              </div>
+
+              <div className="stat-item">
+                <span className="stat-label">Skills Count</span>
+                <span className="stat-value">{skillCount}</span>
+              </div>
+
+              <div className="stat-item">
+                <span className="stat-label">Performance Score</span>
+                <span className="stat-value">{performanceScore}</span>
+              </div>
+
               {profile.stats?.length > 0 ? (
                 profile.stats.map((stat, index) => (
                   <div key={index} className="stat-item">
@@ -303,7 +364,7 @@ const ProfilePageBackend = () => {
                   </div>
                 ))
               ) : (
-                <p>No stats available.</p>
+                <p>No additional stats available.</p>
               )}
             </div>
           </div>

@@ -1,0 +1,220 @@
+.container {
+  position: relative;
+  display: inline-block;
+}
+
+.bellContainer {
+  cursor: pointer;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  font-size: 10px;
+  padding: 2px 5px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  width: 260px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.dropdownHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+  background-color: #f9f9f9;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.dropdownHeader h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.notification {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.notification:hover {
+  background-color: #f7f7f7;
+}
+
+.markAllButton {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.markAllButton:hover:not(:disabled) {
+  background-color: #e0f0ff;
+}
+
+.markAllButton:disabled {
+    color: #999;
+    cursor: not-allowed;
+}
+
+.notificationList {
+    overflow-y: auto;
+    max-height: 300px; /* Max height for the list part */
+}
+
+.dropdownFooter {
+    border-top: 1px solid #eee;
+    padding: 10px 0;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.seeMoreButton {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 5px 10px;
+    width: 100%;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.seeMoreButton:hover {
+    background-color: #e0f0ff;
+}
+
+.notification {
+  /* ... existing styles ... */
+  display: flex;
+  flex-direction: column;
+}
+
+.sender {
+    color: #555;
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.unread {
+  font-weight: normal; /* Make it less aggressive */
+  background-color: #eef6ff;
+  border-left: 3px solid #007bff; /* Visual cue for unread */
+}
+
+.empty {
+  padding: 10px;
+  color: #777;
+  text-align: center;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+/* .container {
+  position: relative;
+  display: inline-block;
+}
+
+.bellContainer {
+  position: relative;
+  cursor: pointer;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 260px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 10;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.notification {
+  padding: 10px;
+  border-bottom: 1px solid #f1f1f1;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.notification:hover {
+  background: #fafafa;
+}
+
+.unread {
+  background-color: #eef6ff;
+  font-weight: 600;
+}
+
+.loading, .empty {
+  padding: 12px;
+  text-align: center;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+} */

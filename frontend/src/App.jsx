@@ -1,7 +1,7 @@
 // App.jsx (Simplified Example)
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
-import DashboardContent from "./components/DashboardContent"; // Assuming you have this
+import AdminDashboard from "./components/AdminDashboard"; // Assuming you have this
 import ManageUsersPage from "./components/ManageUsersPage"; // Import your component
 import LoginPage from "./components/Login";
 import Logout from "./components/Logout"; // <-- IMPORT THE NEW COMPONENT
@@ -11,6 +11,7 @@ import LeaveManagementPage from "./components/LeaveManagementPage";
 import ProfilePage from "./components/ProfilePage";
 import ProfileDemo from "./components/ProfileDemo";
 import LeaveRequestPage from "./components/LeaveRequestPage";
+import AdminSendNotification from "./components/SendNotification";
 
 function App() {
   return (
@@ -29,7 +30,7 @@ function App() {
           {/* Nested Routes render INSIDE the Layout as the {children} prop */}
 
           {/* 1. Dashboard Route */}
-          <Route path="/admin/dashboard" element={<DashboardContent />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
           {/* 2. Employee Dashboard Route */}
           <Route path="/employee/dashboard" element={<EmployeeDashboard />} />
@@ -46,14 +47,16 @@ function App() {
             element={<LeaveManagementPage />}
           />
 
-          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/employee/profile" element={<ProfilePage />} />
 
-          <Route path="/demo/profile" element={<ProfileDemo />} />t
+          <Route path="/demo/profile" element={<ProfileDemo />} />
 
-          <Route path="/leave/request" element={<LeaveRequestPage />} />
+          <Route path="/leave/my-requests" element={<LeaveRequestPage />} />
 
           {/* 5. Set the root path (/) to the Employee Dashboard by default */}
           <Route path="/" element={<EmployeeDashboard />} />
+
+          <Route path="/admin/notifications/send" element={<AdminSendNotification />} />
         </Route>
       </Routes>
     </Router>
